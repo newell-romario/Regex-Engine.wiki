@@ -12,9 +12,15 @@ As mentioned, this regex engine uses both a hand-written parser and lexer. The P
 
 This regex engine is feature rich although it doesn't support entire PCRE features it does support a subset. It supports basic-regex, extended-regex, back-references, anchors, sub-match tracking, greedy and non-greedy evaluation. The engine offers two main functions for matching. One of the matching functions performs a match like a how an automaton would perform a match, that is, it only returns true if the entire string matches the regex. 
 
-Example
-```java
-int  c;
+Example:
+```Java
+String pattern = "Romario Newell";
+String text = "Romario Newell";
+Regex regex = new Regex(pattern);
+Sysmtem.out.println(regex.match(text)); //should print true
+
+text = "Romario Newel"
+Sysmtem.out.println(regex.match(text)); //should print false
 ```
 
 

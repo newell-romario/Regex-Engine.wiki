@@ -6,11 +6,16 @@ I approached this project with no knowledge of how to create a lexer or parser. 
 
 # Inner workings
 
-As mentioned, this regex engine uses both a hand-written parser and lexer. The Parser.java class is where all the magic occurs but before discussing this class the Backtracking.java class must be discussed.  The Backtracking.java class controls the parser. It is responsible for receiving a regex string from the user and then passes it to the parser. The parser class then receives this regex pattern and passes it to the scanner which breaks the regex into it's to different tokens. The parser then builds the NFA using the StateFactory.java class which is responsible for implementing Thompson's regex NFA algorithm. That's simple overview of the inner workings. More can be garnered by looking at the source code.
+As mentioned, this regex engine uses both a hand-written parser and lexer. The Parser.java class is where all the magic occurs but before discussing this class the Backtracking.java class must be discussed.  The Backtracking.java class controls the parser. It is responsible for receiving a regex pattern from the user and then passes it to the parser. The parser class then receives this regex pattern and passes it to the scanner which breaks the regex into it's to different tokens. The parser then builds the NFA using the StateFactory.java class which is responsible for implementing Thompson's regex NFA algorithm. That's simple overview of the inner workings. More can be garnered by looking at the source code.
 
 # Usage
 
-This regex engine is feature rich although it doesn't support entire PCRE features it does support a subset. It supports basic-regex, extended-regex, back-references, anchors, sub-match tracking, greedy and non-greedy evaluation. 
+This regex engine is feature rich although it doesn't support entire PCRE features it does support a subset. It supports basic-regex, extended-regex, back-references, anchors, sub-match tracking, greedy and non-greedy evaluation. The engine offers two main functions for matching. One of the matching functions performs a match like a how an automaton would perform a match, that is, it only returns true if the entire string matches the regex. 
+
+Example
+```java
+int  c;
+```
 
 
 

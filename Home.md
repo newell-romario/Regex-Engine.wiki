@@ -1,0 +1,15 @@
+# Background
+
+Welcome to my implementation of a regex engine in Java. I created this project has a portfolio project to demonstrate I can convert theory into a practical implementation. In creating this project I read theory relating to automata, context-free grammars and compiler creation. If one thinks about it, a regex engine is basically compiler that takes a regular expression and translates it to a nondeterministic finite automata which can be used for matching texts. 
+
+I approached this project with no knowledge of how to create a lexer or parser. However, by the end I'm now able to create both a hand-written lexer and top-down recursive descent parser. This regex engine uses both a hand-written lexer and top-down recursive descent parser. The main workings of this regex engine is accomplished by four classes: Scanner.java, Parser.java, StateFactory.java and Backtracking.java. 
+
+# Inner workings
+
+As mentioned, this regex engine uses both a hand-written parser and lexer. The Parser.java class is where all the magic occurs but before discussing this class the Backtracking.java class must be discussed.  The Backtracking.java class controls the parser. It is responsible for receiving a regex string from the user and then passes it to the parser. The parser class then receives this regex pattern and passes it to the scanner which breaks the regex into it's to different tokens. The parser then builds the NFA using the StateFactory.java class which is responsible for implementing Thompson's regex NFA algorithm. That's simple overview of the inner workings. More can be garnered by looking at the source code.
+
+# Usage
+ 
+
+
+

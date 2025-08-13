@@ -10,7 +10,7 @@ As mentioned, this regex engine uses both a hand-written parser and lexer. The P
 
 # Usage
 
-This regex engine is feature rich although it doesn't support entire PCRE features it does support a subset. It supports basic-regex, extended-regex, back-references, anchors, sub-match tracking, greedy and non-greedy evaluation. The engine offers two main functions for matching. One of the matching functions performs a match like a how an automaton would perform a match, that is, it only returns true if the entire string matches the regex. 
+This regex engine is feature rich although it doesn't support entire PCRE features it does support a subset. It supports basic-regex, extended-regex, back-references, anchors, sub-match tracking, greedy and non-greedy evaluation. The engine offers two main functions for matching that is match and matchAll. The match function performs a match like a how an automaton would perform a match, that is, it only returns true if the entire string matches the regex. This means we can not use this function for substring search. 
 
 Example:
 ```Java
@@ -22,6 +22,10 @@ Sysmtem.out.println(regex.match(text)); //should print true
 text = "Romario Newel"
 Sysmtem.out.println(regex.match(text)); //should print false
 ```
+
+Additionally, we can get the submatches by calling the getMatches function which returns a list of match objects. A match object represents a match and all the related submatches that accompany that match. To get the entire match we can call the getMatch function on any match object. To get the submatch we can getGroups function which returns all the submatches. 
+
+
 
 
 

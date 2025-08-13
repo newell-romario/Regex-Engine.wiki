@@ -18,13 +18,19 @@ String pattern = "Romario Newell";
 String text = "Romario Newell";
 Regex regex = new Regex(pattern);
 Sysmtem.out.println(regex.match(text)); //should print true
+ArrayList<Match> matches = regex.getMatches();
+System.out.println(matches.getMatch); //should print Romario Newell
 
 text = "Romario Newel"
 Sysmtem.out.println(regex.match(text)); //should print false
 ```
 
-Additionally, we can get the submatches by calling the getMatches function which returns a list of match objects. A match object represents a match and all the related submatches that accompany that match. To get the entire match we can call the getMatch function on any match object. To get the submatch we can getGroups function which returns all the submatches. 
+Additionally, we can get the submatches by calling the getMatches function which returns a list of match objects. A match object represents a match and all the related submatches that accompany that match. To get the entire match you can call the getMatch function on a match object. To get the submatch we can getGroups function which returns all the submatches. 
 
+
+# Pitfalls
+
+This is a backtracking implementation which means it's susceptible to catastrophic backtracking. We didn't take any precautions to prevent this. Additionally we didn't implement a full regex engine we  chose to leave out look-around assertions similar to how RE2 engine leaves them out. Our reason for leaving them out is not performance based but because this is only a portfolio project I didn't want it to get to complex. Adding look-assertions is future plan. We don't support Unicode. We only support ASCII. 
 
 
 
